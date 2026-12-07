@@ -129,6 +129,10 @@ const redirects = {
   '/comments/feed/': '/',
   '/home/': '/',
   '/inicio/': '/',
+  '/category/medios/': '/prensa/',
+  '/category/relato/': '/libros/',
+  '/category/sin-categoria/': '/',
+  '/category/uncategorized/': '/',
 };
 const add = (from, to) => {
   let k = from.toLowerCase();

@@ -27,6 +27,11 @@ function handler(event) {
     return redirect('https://' + host.substring(4) + uri);
   }
 
+  // Imágenes de WordPress: misma ruta, ahora en /media/ (enlaces externos y Google Imágenes).
+  if (uri.indexOf('/wp-content/uploads/') === 0) {
+    return redirect('/media/' + uri.substring('/wp-content/uploads/'.length));
+  }
+
   var key = uri.toLowerCase();
   if (key.charAt(key.length - 1) !== '/') key += '/';
   if (Object.prototype.hasOwnProperty.call(REDIRECTS, key)) {
