@@ -1,6 +1,6 @@
 ---
 titulo: Jota y el misterio del ajedrez
-orden: 4
+orden: 5
 publico: Infantil
 genero: Novela infantil de misterio
 editorial: Babidi-bú

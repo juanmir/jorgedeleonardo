@@ -4,7 +4,7 @@ entradilla: Escritor y profesor de Historia y Literatura. Logroño, 1976.
 fotos:
   - media/2022/10/bio_jdl_1.jpeg
   - media/2025/04/¿Me-lees.jpg
-bio_corta: Jorge de Leonardo (Logroño, 1976) es escritor y profesor de Historia y Literatura. Es autor de la serie infantil de Jota (Babidi-bú), finalista del Ateneo Riojano; de la novela juvenil El enigma de las cometas (Amarante); de la antología Relatos con filtro (Mester Ediciones) y del thriller histórico Calima (Platero Ediciones, 2025).
+bio_corta: Jorge de Leonardo (Logroño, 1976) es escritor y profesor de Historia y Literatura. Es autor de la serie infantil de Jota (Babidi-bú), finalista del Ateneo Riojano; de la novela juvenil El enigma de las cometas (Amarante); de la antología Relatos con filtro (Mester Ediciones) y de los thrillers históricos Calima (2025) y Escarcha (2026), con Platero Ediciones.
 antes:
   - /biografia/
 ---
@@ -23,6 +23,6 @@ En cuanto a narrativa infantil, en marzo de 2021 salió a la luz [*Jota y el mis
 
 En septiembre de 2023 publiqué con la editorial Amarante [*El enigma de las cometas*](/libros/el-enigma-de-las-cometas/), una novela juvenil que nos traslada a la España rural de 1977. En diciembre de 2024 salió a la venta [*Relatos con filtro*](/libros/relatos-con-filtro/) con Mester Ediciones, una antología con los relatos con los que he tenido la fortuna de ganar y de ser finalista en varios certámenes literarios.
 
-[*Calima*](/libros/calima/) es mi última novela, publicada en febrero de 2025 con Platero Ediciones. Un *thriller* histórico policíaco, basado en una reliquia de hace dos mil años.
+[*Calima*](/libros/calima/), publicada en febrero de 2025 con Platero Ediciones, es un *thriller* histórico policíaco basado en una reliquia de hace dos mil años. En noviembre de 2026 llegó su continuación, [*Escarcha*](/libros/escarcha/), una nueva aventura de Tirso Cuevas y Rafael Minas.
 
 Así que ya sabéis: ¡vuelve la ilusión!

@@ -13,6 +13,19 @@ const inline = (s) => marked.parseInline(s || '');
 const primerParrafo = (texto) => inline((texto || '').trim().split(/\n\s*\n/)[0]);
 
 // ---------- piezas ----------
+// Libros de la misma serie (campo «serie» + «numero» en content/libros)
+const deLaSerie = (libros, l) => (l.serie ? libros.filter((x) => x.serie === l.serie).sort((a, b) => (a.numero ?? 0) - (b.numero ?? 0)) : []);
+function cajaSerie(libros, l) {
+  const serie = deLaSerie(libros, l);
+  if (serie.length < 2) return '';
+  return `<aside class="saga" aria-label="Serie ${esc(l.serie)}">
+    <p class="eyebrow">Serie ${esc(l.serie)}</p>
+    ${l.aviso ? `<p class="saga-note">${esc(l.aviso)}</p>` : ''}
+    <ol class="saga-list">${serie.map((x) => `<li${x.slug === l.slug ? ' aria-current="true"' : ''}>
+      <a href="${x.url}">${portada(x)}<span><small>Libro ${x.numero}</small><b>${esc(x.titulo)}</b><span>${x.slug === l.slug ? 'Estás aquí' : x.numero < l.numero ? 'Léelo primero' : 'La historia continúa'}</span></span></a>
+    </li>`).join('')}</ol>
+  </aside>`;
+}
 function portada(l, { eager = false, sizes = '' } = {}) {
   return `<img class="cover" src="${l.portadaUrl}" alt="Portada de ${esc(l.titulo)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${sizes}>`;
 }
@@ -75,6 +88,7 @@ export function inicio({ sitio, libros, prensa, sobreMi }) {
   const d = libros.find((l) => l.destacado) || libros[0];
   const P = sitio.portada || {};
   const tiendas = d.comprar || [];
+  const anterior = d.serie ? deLaSerie(libros, d).filter((x) => (x.numero ?? 0) < (d.numero ?? 0)).pop() : null;
   // Ciudades donde se ha presentado la novedad (de las entradas de prensa)
   const ciudades = [...new Set(prensa
     .filter((e) => e.libro === d.slug && (e.tipo === 'presentacion' || e.tipo === 'firma') && e.lugar)
@@ -107,11 +121,13 @@ export function inicio({ sitio, libros, prensa, sobreMi }) {
           <a class="btn" href="${d.url}#comprar">Comprar ${esc(d.titulo)} →</a>
           <a class="btn btn--ghost" href="${d.url}">Leer la sinopsis</a>
         </div>
+        ${anterior ? `<a class="h-prev" href="${anterior.url}">${portada(anterior)}<span><small>${esc(d.aviso || `Antes, lee ${anterior.titulo}`)}</small><b>Empieza por ${esc(anterior.titulo)}, el libro ${anterior.numero}</b></span><i aria-hidden="true">→</i></a>` : ''}
         ${tiendas.length ? `<p class="h-shops"><span>En</span>${tiendas.slice(0, 3).map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${esc(c.tienda)}</a>`).join('')}${tiendas.length > 3 ? `<a href="${d.url}#comprar">+${tiendas.length - 3}</a>` : ''}</p>` : ''}
       </div>
       <div class="h-stage">
         <a class="h-book" href="${d.url}" aria-label="${esc(d.titulo)}">${portada(d, { eager: true })}</a>
-        ${ciudades.length > 1 ? `<p class="h-sticker"><span>Presentada en</span>${ciudades.map(esc).join('<br>')}</p>` : ''}
+        ${ciudades.length > 1 ? `<p class="h-sticker"><span>Presentada en</span>${ciudades.map(esc).join('<br>')}</p>`
+          : d.serie && d.numero ? `<p class="h-sticker h-sticker--serie"><span>Libro ${d.numero} de la serie</span>${esc(d.serie).replace(' y ', '<br>y ')}</p>` : ''}
       </div>
     </div>
   </section>
@@ -268,6 +284,7 @@ export function libro({ sitio, libros, prensa }, l) {
         <p class="book-lema book-lema--big">${esc(l.lema)}</p>
         ${(l.premios || []).map((p) => `<p class="award">${esc(p)}</p>`).join('')}
         <div class="prose">${l.html}</div>
+        ${cajaSerie(libros, l)}
         <section id="comprar" class="buy">
           <h2>Dónde comprarlo</h2>
           <ul class="buy-list">

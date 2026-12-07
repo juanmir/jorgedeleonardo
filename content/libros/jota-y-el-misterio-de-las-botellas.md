@@ -1,6 +1,6 @@
 ---
 titulo: Jota y el misterio de las botellas
-orden: 5
+orden: 6
 publico: Infantil
 genero: Novela infantil de misterio
 editorial: Babidi-bú

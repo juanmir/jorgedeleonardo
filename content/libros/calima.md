@@ -1,13 +1,14 @@
 ---
 titulo: Calima
-orden: 1
-destacado: true
+orden: 2
 publico: Adultos
 genero: Thriller histórico policíaco
 editorial: Platero Ediciones
 fecha: 2025-02
 isbn: "9788410062887"
 portada: media/2025/02/CUBIERTA-CALIMA-.jpg
+serie: Tirso Cuevas y Rafael Minas
+numero: 1
 lema: Una reliquia milenaria, un misterio que conecta épocas y un robo que desafía la fe y la razón.
 comprar:
   - tienda: Platero Ediciones

@@ -1,6 +1,6 @@
 ---
 titulo: El enigma de las cometas
-orden: 3
+orden: 4
 publico: Juvenil
 genero: Novela juvenil
 editorial: Amarante (LC Ediciones)

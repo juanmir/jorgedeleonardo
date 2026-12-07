@@ -1,6 +1,6 @@
 # Ajustes generales de la web
 nombre: Jorge de Leonardo
-descripcion: Escritor de novela policíaca, juvenil e infantil. Autor de Calima, El enigma de las cometas y la serie de Jota.
+descripcion: Escritor de novela policíaca, juvenil e infantil. Autor de Escarcha, Calima, El enigma de las cometas y la serie de Jota.
 url: https://jorgedeleonardo.com
 cita: Tú no escoges los libros; ellos te eligen a ti
 foto_autor: media/2024/11/1730710957045.jpg
@@ -32,8 +32,8 @@ portada:
   # «¿Para quién buscas un libro?»: un bloque por tipo de lector
   lectores:
     Adultos:
-      titulo: Misterio, historia y relatos con premio
-      texto: Un thriller que viaja entre épocas y una antología de relatos premiados.
+      titulo: Thrillers con reliquias y relatos con premio
+      texto: Calima y Escarcha, la serie de Tirso Cuevas y Rafael Minas, y una antología de relatos premiados.
     Juvenil:
       titulo: Amistad en la España rural de 1977
       texto: Lolo y Nico, una colina y unas cometas que esconden un enigma.
@@ -51,6 +51,8 @@ portada:
       texto: El enigma de las cometas
     - ano: 2025
       texto: Calima
+    - ano: 2026
+      texto: Escarcha
   # Bloque de colegios, bibliotecas y librerías
   encuentros:
     texto: Jorge es profesor desde 2003 y sabe lo que engancha a los lectores más jóvenes. Organiza con él una visita adaptada a la edad de tu grupo.
