@@ -18,3 +18,46 @@ redes:
   - nombre: YouTube
     usuario: Canal de Jorge de Leonardo
     url: https://www.youtube.com/channel/UCBhMkac6lGabTryw9BZn95w
+
+# Portada: textos de los bloques de la página de inicio
+portada:
+  # Franja oscura bajo la novedad (el número de libros se cuenta solo)
+  credenciales:
+    - titulo: Finalista
+      texto: Ateneo Riojano 2021, mejor libro infantil
+    - titulo: Premiado
+      texto: en certámenes de relato de todo el país
+    - titulo: Profesor
+      texto: de Historia y Literatura desde 2003
+  # «¿Para quién buscas un libro?»: un bloque por tipo de lector
+  lectores:
+    Adultos:
+      titulo: Misterio, historia y relatos con premio
+      texto: Un thriller que viaja entre épocas y una antología de relatos premiados.
+    Juvenil:
+      titulo: Amistad en la España rural de 1977
+      texto: Lolo y Nico, una colina y unas cometas que esconden un enigma.
+    Infantil:
+      titulo: La serie de Jota
+      texto: Misterios de vacaciones en Telares, un pueblo de montaña.
+      sello: Finalista Ateneo Riojano
+  # Línea de tiempo en «Sobre Jorge»
+  hitos:
+    - ano: 2019
+      texto: Primer reconocimiento literario
+    - ano: 2021
+      texto: Jota, finalista del Ateneo
+    - ano: 2023
+      texto: El enigma de las cometas
+    - ano: 2025
+      texto: Calima
+  # Bloque de colegios, bibliotecas y librerías
+  encuentros:
+    texto: Jorge es profesor desde 2003 y sabe lo que engancha a los lectores más jóvenes. Organiza con él una visita adaptada a la edad de tu grupo.
+    formatos:
+      - titulo: Visita a colegios
+        texto: Infantil con Jota, juvenil con El enigma de las cometas
+      - titulo: Clubes de lectura
+        texto: Con cualquiera de sus libros
+      - titulo: Presentaciones y firmas
+        texto: Como en Logroño, Madrid, Alicante o Málaga

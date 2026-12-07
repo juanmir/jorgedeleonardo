@@ -53,6 +53,7 @@ ${sitio.env !== 'production' ? '<div class="staging-bar">Versión de pruebas · 
     </button>
     <nav id="nav" class="site-nav" aria-label="Principal">
       ${NAV.map(([h, t]) => `<a href="${h}"${active(h)}>${t}</a>`).join('')}
+      <a class="nav-cta" href="/contacto/">Invitar a Jorge →</a>
     </nav>
   </div>
 </header>

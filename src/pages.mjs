@@ -73,45 +73,120 @@ const personaLD = (sitio) => ({
 // ---------- páginas ----------
 export function inicio({ sitio, libros, prensa, sobreMi }) {
   const d = libros.find((l) => l.destacado) || libros[0];
+  const P = sitio.portada || {};
+  const tiendas = d.comprar || [];
+  // Ciudades donde se ha presentado la novedad (de las entradas de prensa)
+  const ciudades = [...new Set(prensa
+    .filter((e) => e.libro === d.slug && (e.tipo === 'presentacion' || e.tipo === 'firma') && e.lugar)
+    .map((e) => e.lugar.split(',').pop().trim()))].slice(0, 4);
+  const medios = [...new Set(prensa.filter((e) => e.medio).map((e) => e.medio))];
+  const destacada = prensa.find((e) => e.fotosUrl.length) || prensa[0];
+  const resto = prensa.filter((e) => e !== destacada).slice(0, 4);
+  const dia = (f) => Number(String(f).split('-')[2]) || '';
+  const mesCorto = (f) => { const [y, m] = String(f).split('-'); return m ? `${MESES[Number(m) - 1].slice(0, 3)} ${y.slice(2)}` : y; };
+  const grupos = ['Adultos', 'Juvenil', 'Infantil']
+    .map((k) => ({ k, ls: libros.filter((l) => l.publico === k), t: (P.lectores || {})[k] || {} }))
+    .filter((g) => g.ls.length);
+  const creds = [{ titulo: `${libros.length} libros`, texto: 'novela adulta, juvenil e infantil' }, ...(P.credenciales || [])];
+  const enc = P.encuentros || {};
+
   const body = `
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow">Nueva novela · ${esc(d.editorial)}, ${d.fecha.slice(0, 4)}</p>
-        <h1 class="hero-title">${esc(d.titulo)}</h1>
-        <p class="hero-lema">${esc(d.lema)}</p>
-        <div class="hero-syn">${primerParrafo(d.texto)}</div>
+  <section class="h-hero">
+    <div class="wrap h-hero-grid">
+      <div class="h-hero-text">
+        <p class="h-badge"><b>Novedad</b> ${esc(d.editorial)} · ${d.fecha.slice(0, 4)}</p>
+        <h1 class="h-title">${esc(d.titulo)}</h1>
+        <p class="h-lema">${esc(d.lema)}</p>
+        <div class="h-syn">${primerParrafo(d.texto)}</div>
+        <dl class="h-facts">
+          ${d.genero ? `<div><dt>Género</dt><dd>${esc(d.genero)}</dd></div>` : ''}
+          <div><dt>Editorial</dt><dd>${esc(d.editorial)}</dd></div>
+          ${d.isbn ? `<div><dt>ISBN</dt><dd>${esc(d.isbn)}</dd></div>` : ''}
+        </dl>
         <div class="actions">
-          <a class="btn" href="${d.url}">Descubre ${esc(d.titulo)}</a>
-          <a class="btn btn--ghost" href="${d.url}#comprar">Dónde comprarlo</a>
+          <a class="btn" href="${d.url}#comprar">Comprar ${esc(d.titulo)} →</a>
+          <a class="btn btn--ghost" href="${d.url}">Leer la sinopsis</a>
         </div>
+        ${tiendas.length ? `<p class="h-shops"><span>En</span>${tiendas.slice(0, 3).map((c) => `<a href="${c.url}" target="_blank" rel="noopener">${esc(c.tienda)}</a>`).join('')}${tiendas.length > 3 ? `<a href="${d.url}#comprar">+${tiendas.length - 3}</a>` : ''}</p>` : ''}
       </div>
-      <a class="hero-cover" href="${d.url}" aria-label="${esc(d.titulo)}">
-        <span class="cover-frame cover-frame--hero">${portada(d, { eager: true })}</span>
-      </a>
+      <div class="h-stage">
+        <a class="h-book" href="${d.url}" aria-label="${esc(d.titulo)}">${portada(d, { eager: true })}</a>
+        ${ciudades.length > 1 ? `<p class="h-sticker"><span>Presentada en</span>${ciudades.map(esc).join('<br>')}</p>` : ''}
+      </div>
     </div>
   </section>
 
-  <section class="intro">
-    <div class="wrap intro-grid">
-      <figure class="intro-photo">
-        <img src="${sitio.fotoAutorUrl}" alt="Jorge de Leonardo" loading="lazy" decoding="async">
-      </figure>
-      <div class="intro-text">
-        <blockquote class="quote">«${esc(sitio.cita)}»</blockquote>
+  <section class="h-trust" aria-label="Trayectoria">
+    <div class="wrap h-trust-grid">
+      ${creds.map((c) => `<div><b>${esc(c.titulo)}</b><span>${esc(c.texto)}</span></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="h-head">
+        <div><p class="eyebrow">Los libros</p><h2>¿Para quién buscas un libro?</h2></div>
+        <a class="link-arrow" href="/libros/">Ver todos los libros</a>
+      </div>
+      <div class="h-readers">
+        ${grupos.map((g) => `<article class="h-rd h-rd--${g.k.toLowerCase()}">
+          <p class="h-rd-top"><span class="h-chip">${esc(g.k)}</span>${g.t.sello ? `<span class="h-seal">★ ${esc(g.t.sello)}</span>` : ''}</p>
+          ${g.t.titulo ? `<h3>${esc(g.t.titulo)}</h3>` : ''}
+          ${g.t.texto ? `<p>${esc(g.t.texto)}</p>` : ''}
+          <ul class="h-covers">${g.ls.map((l) => `<li><a href="${l.url}">${portada(l)}<b>${esc(l.titulo)}</b><small>${l.fecha.slice(0, 4)}</small></a></li>`).join('')}</ul>
+        </article>`).join('')}
+      </div>
+      ${medios.length ? `<div class="h-media"><p class="eyebrow">Ha hablado de sus libros en</p><ul>${medios.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+    </div>
+  </section>
+
+  <section class="section h-agenda-sec">
+    <div class="wrap">
+      <div class="h-head">
+        <div><p class="eyebrow">Agenda y prensa</p><h2>Dónde ha estado Jorge</h2></div>
+        <a class="link-arrow" href="/prensa/">Todas las apariciones</a>
+      </div>
+      <div class="h-agenda">
+        <a class="h-feat" href="${destacada.url}">
+          ${destacada.fotosUrl[0] ? `<img src="${destacada.fotosUrl[0]}" alt="" loading="lazy" decoding="async">` : ''}
+          <span class="h-feat-ov"><span class="eyebrow">${tipo(destacada.tipo)} · ${mesAno(destacada.fecha)}</span><b>${esc(destacada.titulo)}</b><span>${esc(destacada.lugar || destacada.medio || '')}</span></span>
+        </a>
+        <ul class="h-events">
+          ${resto.map((e) => `<li><a href="${e.url}">
+            <span class="h-date"><b>${dia(e.fecha)}</b><span>${mesCorto(e.fecha)}</span></span>
+            <span><span class="eyebrow">${tipo(e.tipo)}</span><b>${esc(e.titulo)}</b><span class="h-where">${esc(e.lugar || e.medio || '')}</span></span>
+          </a></li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap h-author">
+      <figure class="h-author-ph"><img src="${sitio.fotoAutorUrl}" alt="Jorge de Leonardo" loading="lazy" decoding="async"></figure>
+      <div>
+        <p class="eyebrow">Sobre Jorge</p>
+        <blockquote class="h-quote">${esc(sitio.cita)}.</blockquote>
         <p class="lead">${esc(sobreMi.bio_corta)}</p>
-        <a class="link-arrow" href="/sobre-mi/">Conoce a Jorge</a>
+        ${(P.hitos || []).length ? `<ol class="h-tl">${P.hitos.map((h) => `<li><b>${esc(h.ano)}</b><span>${esc(h.texto)}</span></li>`).join('')}</ol>` : ''}
+        <a class="btn btn--ghost" href="/sobre-mi/">Conoce a Jorge →</a>
       </div>
     </div>
   </section>
 
-  ${seccion('Libros', estanteria(libros), { mas: '<a class="link-arrow" href="/libros/">Ver todos</a>' })}
-
-  ${seccion('Agenda y prensa',
-    `<ul class="press-grid">${prensa.slice(0, 3).map((e) => tarjetaPrensa(e)).join('')}</ul>`,
-    { mas: '<a class="link-arrow" href="/prensa/">Todas las apariciones</a>', clase: 'section--tinted' })}
-
-  ${ctaContacto()}`;
+  <section class="h-schools-sec">
+    <div class="wrap">
+      <div class="h-schools">
+        <div>
+          <p class="eyebrow">Colegios, bibliotecas y librerías</p>
+          <h2>¿Un encuentro con el autor?</h2>
+          ${enc.texto ? `<p>${esc(enc.texto)}</p>` : ''}
+          <a class="btn btn--light" href="/contacto/">Proponer una fecha →</a>
+        </div>
+        ${(enc.formatos || []).length ? `<ol class="h-fmts">${enc.formatos.map((f) => `<li><b>${esc(f.titulo)}</b><span>${esc(f.texto)}</span></li>`).join('')}</ol>` : ''}
+      </div>
+    </div>
+  </section>`;
 
   return {
     title: '',
